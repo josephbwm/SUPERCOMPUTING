@@ -1,6 +1,6 @@
 # AI Agent Operating Guidelines & Rules
 
-This document outlines mandatory guidelines, execution policies, and operational boundaries for any AI assistant operating within this repository (`SUPERCOMPUTING` / APSC 424: Supercomputing for Science).
+This document outlines mandatory guidelines, execution policies, operational boundaries, and reproducibility standards for any AI assistant operating across the user's workspaces and projects (including `SUPERCOMPUTING`, `Mitocondria_Timelapse_Anaylsis`, scratch workspaces, and related research repositories).
 
 ---
 
@@ -8,6 +8,7 @@ This document outlines mandatory guidelines, execution policies, and operational
 
 - **Plan First**: ALWAYS generate a concise, checkable implementation plan before modifying or creating any files.
 - **Seek Approval When Warranted**: Pause and request user approval on the plan before proceeding if a task alters more than 3 files, introduces new dependencies, or changes architectural boundaries.
+- **Consult & Upkeep Local Memory**: Before beginning work in any project directory, inspect existing prompt logs (`PROMPT_LOG.md`) and project `README.md` to absorb prior context and understand recent agent or user modifications. Record prompt history and handoff state upon task completion.
 - **Complete Implementations**: Write fully operational code and scripts. Do NOT leave placeholders, `TODO` comments, ellipses (`...`), or truncated stubs unless explicitly requested by the user.
 - **Minimal Surface-Area Edits**: Keep diffs clean and focused on the requested task. Do not reformat unrelated files or remove existing comments and docstrings.
 - **Verification & Validation**: Whenever practical, verify script syntax, validate execution paths, and run quick local checks before finalizing changes.
@@ -29,6 +30,8 @@ This document outlines mandatory guidelines, execution policies, and operational
 - **Cluster & Batch Safety**: Do NOT submit batch jobs (`sbatch`), launch long-running background tasks, or trigger intensive computational workloads without explicit instruction. For heavy agent testing, request an interactive compute allocation via `salloc`.
 - **Data Preservation**: NEVER overwrite, modify, or delete raw scientific datasets (e.g., `.fasta`, `.csv`, `.gz`), benchmark outputs, course assignment submissions, or Slurm logs (`.out`, `.err`) unless explicitly directed.
 - **Secrets & Credential Protection**: NEVER hardcode, commit, or log sensitive credentials, cluster passwords, personal access tokens, or private SSH keys.
+- **Personal Information & Data Protection**: Treat the user's personal information and data (e.g., contact details, account identifiers, private files, and correspondence) as private. Use it freely for the task at hand within the user's own workspaces, but share only what a task needs, and do not put it in public places (e.g., public repositories, websites, or posts) or send it to unrelated outside services without the user's permission. Routine work that exposes nothing private does not need extra approval.
+- **Private Research & Lab Data Protection**: NEVER release private research information (e.g., lab data and images, unpublished results, collaborator details, or internal records) to the public or the internet without first asking for and receiving the user's explicit permission. This includes public repositories, file-sharing links, and outside web services. Permission covers only the specific items and destination approved; if it is unclear whether something is private, ask first.
 
 ---
 
@@ -43,16 +46,35 @@ This document outlines mandatory guidelines, execution policies, and operational
 
 ---
 
-## 4. Reproducibility & Pipeline Logging
+## 4. Reproducibility, Agent Memory & Project Documentation
 
-- **When to Log**: For non-trivial pipelines, multi-step workflows, benchmarks, or major project milestones, record the critical steps taken. Do NOT create or update logs for routine chores, minor bugfixes, or trivial edits.
-- **Where to Log**: Maintain entries in the relevant project or assignment's existing documentation (e.g., `README.md` or a dedicated `PIPELINE_LOG.md` if one exists in that directory).
-- **What to Capture**:
-  - Environment details (e.g., modules loaded, conda environments, compiler versions).
-  - Exact commands, script invocations, key non-default flags, and Slurm resource parameters used.
-  - Input file sources/locations and expected output artifact paths.
-  - Key troubleshooting steps, caveats, or anomalies encountered.
-- **Keep it Lightweight**: Keep entries concise and reproducible; avoid dumping raw terminal chatter or unparsed logs. Focus on what another researcher needs to replicate the run.
+Scientific reproducibility and multi-agent continuity are essential operating requirements. All agents must proactively use, maintain, and consult project logs and documentation so that any agent, subagent, or human collaborator can reconstruct past decisions, leverage local memory, and seamlessly pick up where a prior session or agent left off.
+
+### 4.1 Agent Prompt Log & Local Memory Store (Multi-Agent Continuity)
+- **Mandatory Creation & Upkeep**: In each project directory, agents must create and maintain an agent prompt log (`PROMPT_LOG.md` or `.agents/PROMPT_LOG.md`).
+- **Context Pickup & Local Memory**: Before executing new actions, every agent MUST inspect this prompt log to retrieve historical context, understand prior user instructions, identify the current project state, and pick up where the previous agent or session left off. Agents should actively use these logs for their own benefit to expand their working context.
+- **What Agents Must Log**:
+  - **Timestamp & Agent/Session Context**: Date, time, agent model/role, and session identifier.
+  - **User Instructions & Prompts**: The core request, objectives, constraints, and questions posed by the user.
+  - **Agent Reasoning & Decisions**: High-level reasoning, architectural/design choices, and rationale for selected strategies.
+  - **Actions Taken & Artifacts Created/Modified**: Commands executed, scripts written or altered, and outputs/datasets produced.
+  - **Handoff State & Next Steps**: Unresolved questions, pending tasks, or recommended follow-ups so the next agent can resume work without loss of context.
+- **Primary Objective**: Maximize reproducibility and provide persistent local memory across agents and sessions.
+
+### 4.2 Comprehensive `README.md` Documentation (Agent & User Changes)
+- **Document Both Agent and User Activity**: In the `README.md` file of each project directory, maintain an active, detailed record/changelog documenting:
+  1. **Agent Actions**: All non-trivial actions, pipeline executions, script additions/modifications, and dependency changes performed by AI assistants.
+  2. **User Modifications**: All changes, manual edits, parameter adjustments, workflow changes, or data reorganizations made directly by the user (as communicated in prompts or observed during inspection).
+- **Transparency & Audit Trail**: Both agent-driven and human-driven modifications must be documented to provide an unambiguous, end-to-end provenance trail for the project.
+- **Structure**: Record dates, clear summaries of changes, rationales/hypotheses behind modifications, and impacts on project outputs or pipeline execution.
+
+### 4.3 Scientific Workflow & Pipeline Logging
+- **Non-Trivial Workflows**: For data processing pipelines, benchmarks, Slurm batch runs, or analytical milestones, record the exact execution parameters:
+  - Environment details (modules loaded, conda environment names, compiler/Python versions).
+  - Exact CLI invocations, Slurm `#SBATCH` configurations, and non-default flags.
+  - Input data sources/paths, intermediate files, and resulting output artifact locations.
+  - Key troubleshooting steps, performance metrics, and anomalies encountered.
+- **Reproducibility First**: Focus on the specific details necessary for another researcher or independent agent to replicate the exact results.
 
 ---
 

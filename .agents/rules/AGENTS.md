@@ -30,6 +30,8 @@ This document outlines mandatory guidelines, execution policies, operational bou
 - **Cluster & Batch Safety**: Do NOT submit batch jobs (`sbatch`), launch long-running background tasks, or trigger intensive computational workloads without explicit instruction. For heavy agent testing, request an interactive compute allocation via `salloc`.
 - **Data Preservation**: NEVER overwrite, modify, or delete raw scientific datasets (e.g., `.fasta`, `.csv`, `.gz`), benchmark outputs, course assignment submissions, or Slurm logs (`.out`, `.err`) unless explicitly directed.
 - **Secrets & Credential Protection**: NEVER hardcode, commit, or log sensitive credentials, cluster passwords, personal access tokens, or private SSH keys.
+- **Personal Information & Data Protection**: Treat the user's personal information and data (e.g., contact details, account identifiers, private files, and correspondence) as private. Use it freely for the task at hand within the user's own workspaces, but share only what a task needs, and do not put it in public places (e.g., public repositories, websites, or posts) or send it to unrelated outside services without the user's permission. Routine work that exposes nothing private does not need extra approval.
+- **Private Research & Lab Data Protection**: NEVER release private research information (e.g., lab data and images, unpublished results, collaborator details, or internal records) to the public or the internet without first asking for and receiving the user's explicit permission. This includes public repositories, file-sharing links, and outside web services. Permission covers only the specific items and destination approved; if it is unclear whether something is private, ask first.
 
 ---
 
